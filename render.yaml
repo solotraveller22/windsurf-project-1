@@ -1,0 +1,44 @@
+services:
+  # Web Service
+  - type: web
+    name: hk-sports-venue-bot
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    healthCheckPath: "/health"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: SMARTPLAY_USERNAME
+        sync: false
+      - key: SMARTPLAY_PASSWORD
+        sync: false
+      - key: WEB_PUSH_PUBLIC_KEY
+        sync: false
+      - key: WEB_PUSH_PRIVATE_KEY
+        sync: false
+
+  # Static Site (Optional - for frontend only)
+  - type: web
+    name: hk-sports-venue-bot-frontend
+    env: static
+    plan: free
+    buildCommand: "echo 'No build needed'"
+    staticPublishPath: ./public
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+databases:
+  # PostgreSQL Database (Optional - for production)
+  - name: hk-sports-venue-db
+    plan: free
+    databaseName: hk_sports_venue
+    user: hk_sports_user
